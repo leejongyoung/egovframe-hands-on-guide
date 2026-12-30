@@ -8,6 +8,25 @@ permissions:
   contents: read
 
 jobs:
+  boot-mvc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 21, 25]
+        boot: ['4.1.4', '4.2.1']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: bash boot-mvc/verify.sh ${{ matrix.boot }}
+
   verify:
     name: JDK ${{ matrix.java }}
     runs-on: ubuntu-latest
